@@ -1,0 +1,31 @@
+name: rama-run-report
+on:
+  workflow_dispatch:
+jobs:
+  williams:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/williams-percent-r
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: uname -a; dotnet --version
+      - run: dotnet test tests/Bytex.Indicators.Tests --filter WilliamsPercentR
+  harbor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/harbor-reclaim
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: uname -a; dotnet --version
+      - name: CLI help
+        run: dotnet run --project src/Bytex.Cli -- --help || true
+      - name: Validate Harbor Reclaim
+        run: dotnet run --project src/Bytex.Cli -- validate examples/community/rama-maman-harbor-reclaim/strategy.json
+      - name: Quickstart backtest
+        run: dotnet run --project src/Bytex.Cli -- backtest --config examples/configs/backtest-document.json
