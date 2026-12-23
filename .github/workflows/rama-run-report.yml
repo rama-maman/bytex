@@ -23,9 +23,13 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - run: uname -a; dotnet --version
-      - name: CLI help
-        run: dotnet run --project src/Bytex.Cli -- --help || true
+      - name: Documents help
+        run: dotnet run --project src/Bytex.Cli -- documents --help || true
       - name: Validate Harbor Reclaim
-        run: dotnet run --project src/Bytex.Cli -- validate examples/community/rama-maman-harbor-reclaim/strategy.json
+        run: dotnet run --project src/Bytex.Cli -- documents validate examples/community/rama-maman-harbor-reclaim/strategy.json
+      - name: Harbor Reclaim backtest
+        run: dotnet run --project src/Bytex.Cli -- backtest --config examples/community/rama-maman-harbor-reclaim/backtest.json
       - name: Quickstart backtest
         run: dotnet run --project src/Bytex.Cli -- backtest --config examples/configs/backtest-document.json
+      - name: Venues list
+        run: dotnet run --project src/Bytex.Cli -- venues list || true
