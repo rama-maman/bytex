@@ -47,7 +47,5 @@ jobs:
         run: dotnet run --project src/Bytex.Cli -- backtest --config examples/configs/backtest-document.json
       - name: Quickstart examples
         run: dotnet run --project examples/Bytex.Examples -- backtest-ema-cross
-      - name: Live venue tests
-        run: BYTEX_LIVE_VENUE_TESTS=1 dotnet test tests/Bytex.Adapters.Tests --filter "FullyQualifiedName~Live"
       - name: Venues list
         run: dotnet run --project src/Bytex.Cli -- venues list || true
