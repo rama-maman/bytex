@@ -41,6 +41,8 @@ jobs:
             reports
             examples/community/rama-maman-harbor-reclaim/reports
           if-no-files-found: ignore
+      - name: Prepare quickstart document
+        run: mkdir -p documents && cp src/Bytex.Documents/Examples/ema-cross.json documents/ema-cross.json
       - name: Quickstart backtest
         run: dotnet run --project src/Bytex.Cli -- backtest --config examples/configs/backtest-document.json
       - name: Quickstart examples
