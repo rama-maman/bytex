@@ -26,7 +26,7 @@ jobs:
       - name: Documents help
         run: dotnet run --project src/Bytex.Cli -- documents --help || true
       - name: Validate Harbor Reclaim
-        run: dotnet run --project src/Bytex.Cli -- documents validate examples/community/rama-maman-harbor-reclaim/strategy.json
+        run: dotnet run --project src/Bytex.Cli -- documents validate --document examples/community/rama-maman-harbor-reclaim/strategy.json
       - name: Harbor Reclaim backtest
         run: dotnet run --project src/Bytex.Cli -- backtest --config examples/community/rama-maman-harbor-reclaim/backtest.json
       - name: Quickstart backtest
