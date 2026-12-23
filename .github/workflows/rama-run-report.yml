@@ -27,13 +27,26 @@ jobs:
         run: dotnet run --project src/Bytex.Cli -- documents --help || true
       - name: Validate Harbor Reclaim
         run: dotnet run --project src/Bytex.Cli -- documents validate --document examples/community/rama-maman-harbor-reclaim/strategy.json
+      - name: Write sample catalogs
+        run: |
+          dotnet run --project examples/Bytex.Examples -- write-sample-catalog examples/community/rama-maman-harbor-reclaim/catalog 50000
+          dotnet run --project examples/Bytex.Examples -- write-sample-catalog examples/configs/catalog 5000
       - name: Harbor Reclaim backtest
-        run: dotnet run --project src/Bytex.Cli -- backtest --config examples/community/rama-maman-harbor-reclaim/backtest.json
+        run: dotnet run --project src/Bytex.Cli -- backtest --config examples/community/rama-maman-harbor-reclaim/backtest.json | tee harbor-backtest.log
+      - name: Upload Harbor Reclaim reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harbor-reclaim-reports
+          path: |
+            harbor-backtest.log
+            examples/community/rama-maman-harbor-reclaim/reports
+          if-no-files-found: ignore
       - name: Quickstart backtest
         run: dotnet run --project src/Bytex.Cli -- backtest --config examples/configs/backtest-document.json
       - name: Quickstart examples
         run: dotnet run --project examples/Bytex.Examples -- backtest-ema-cross
       - name: Live venue tests
-        run: BYTEX_LIVE_VENUE_TESTS=1 dotnet test tests/Bytex.Adapters.Tests --filter \"FullyQualifiedName~Live\"
+        run: BYTEX_LIVE_VENUE_TESTS=1 dotnet test tests/Bytex.Adapters.Tests --filter "FullyQualifiedName~Live"
       - name: Venues list
         run: dotnet run --project src/Bytex.Cli -- venues list || true
