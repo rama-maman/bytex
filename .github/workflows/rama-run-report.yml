@@ -31,5 +31,9 @@ jobs:
         run: dotnet run --project src/Bytex.Cli -- backtest --config examples/community/rama-maman-harbor-reclaim/backtest.json
       - name: Quickstart backtest
         run: dotnet run --project src/Bytex.Cli -- backtest --config examples/configs/backtest-document.json
+      - name: Quickstart examples
+        run: dotnet run --project src/Bytex.Cli -- examples backtest-ema-cross
+      - name: Live venue tests
+        run: BYTEX_LIVE_TESTS=1 dotnet test tests/Bytex.Live.Tests --filter \"FullyQualifiedName~LiveVenue\"
       - name: Venues list
         run: dotnet run --project src/Bytex.Cli -- venues list || true
